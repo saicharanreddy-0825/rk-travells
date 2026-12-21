@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Phone, Menu, X, MessageCircle } from "lucide-react";
 import { business } from "@/lib/site-data";
-import logoImg from "@/assets/logo.png";
 import { AttachCarModal } from "@/components/AttachCarModal";
 
 export function Navbar() {
@@ -18,12 +17,12 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#top" },
-    { name: "Cars", href: "#cars" },
-    { name: "Why Us", href: "#why-us" },
-    { name: "Services", href: "#services" },
-    { name: "Contact", href: "#contact" },
-    { name: "Policies", href: "#rules-regulations" },
+    { name: "Home", href: "/#top" },
+    { name: "Cars", href: "/#cars" },
+    { name: "Why Us", href: "/#why-us" },
+    { name: "Services", href: "/#services" },
+    { name: "Contact", href: "/#contact" },
+    { name: "Policies", href: "/#rules-regulations" },
   ];
 
   return (
@@ -46,9 +45,9 @@ export function Navbar() {
         />
 
         <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between px-5 lg:px-8">
-          <a href="#top" className="flex items-center gap-2 font-semibold shrink-0">
+          <a href="/#top" className="flex items-center gap-2 font-semibold shrink-0">
             <img
-              src={logoImg}
+              src="/rk-travels.jpeg"
               alt="RK Travels Logo"
               className="h-12 md:h-[52px] w-auto max-w-[150px] md:max-w-[180px] object-contain"
             />
@@ -90,7 +89,7 @@ export function Navbar() {
               Attach Your Car
             </button>
             <a
-              href="#cars"
+              href="/#cars"
               className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-4 lg:px-5 text-sm font-bold text-white shadow-sm transition-opacity duration-200 hover:opacity-90"
             >
               Book Now
@@ -99,7 +98,7 @@ export function Navbar() {
 
           <div className="md:hidden flex items-center gap-2">
             <a
-              href="#cars"
+              href="/#cars"
               className="inline-flex h-9 items-center justify-center rounded-full bg-primary px-4 text-xs font-bold text-white shadow-sm transition-opacity duration-200 hover:opacity-90"
             >
               Book Now
@@ -108,6 +107,7 @@ export function Navbar() {
               className="p-2 text-ink transition-opacity duration-200 hover:opacity-70"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>

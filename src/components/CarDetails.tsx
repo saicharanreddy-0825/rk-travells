@@ -1,3 +1,4 @@
+import { carLabel, carPath } from "@/lib/rentals";
 import { X, Users, Settings2, Fuel } from "lucide-react";
 import { Vehicle, business } from "@/lib/site-data";
 import { useEffect, useState } from "react";
@@ -29,6 +30,7 @@ export function CarDetails({ vehicle, onClose, onBookNow }: CarDetailsProps) {
 
       <div className="relative w-full max-w-4xl bg-white rounded-none sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[100vh] sm:max-h-[90vh] animate-in zoom-in-95 duration-300">
         <button
+          aria-label="Close vehicle details"
           onClick={onClose}
           className="absolute top-4 right-4 z-10 p-2 bg-white/80 hover:bg-white rounded-full shadow-sm transition-colors text-ink"
         >
@@ -36,12 +38,14 @@ export function CarDetails({ vehicle, onClose, onBookNow }: CarDetailsProps) {
         </button>
 
         {/* Left: Image & Title */}
-        <div className="w-full md:w-1/2 bg-gray-50 p-4 sm:p-6 md:p-8 flex flex-col justify-center relative border-r border-gray-100 overflow-y-auto">
+        <div className="w-full md:w-1/2 bg-gray-50 p-4 sm:p-6 md:p-8 flex flex-col relative border-r border-gray-100 overflow-y-auto">
           <div className="mb-8">
             <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider rounded-full mb-2">
               {vehicle.category}
             </span>
-            <h2 className="text-3xl font-bold font-display text-ink">{vehicle.name}</h2>
+            <h2 className="text-3xl font-bold font-display text-ink">
+              <a href={carPath(vehicle)}>{carLabel(vehicle)}</a>
+            </h2>
           </div>
 
           {vehicle.gallery && vehicle.gallery.length > 0 ? (
@@ -86,20 +90,24 @@ export function CarDetails({ vehicle, onClose, onBookNow }: CarDetailsProps) {
           )}
 
           <div className="grid grid-cols-3 gap-4 mt-8">
-            <div className="flex flex-col items-center p-3 bg-white rounded-2xl border border-gray-100 shadow-sm text-center">
-              <Users className="size-5 text-primary mb-1" />
-              <span className="text-[10px] uppercase text-muted-foreground font-semibold">
-                Seats
-              </span>
-              <span className="text-xs font-bold">{vehicle.seats}</span>
-            </div>
-            <div className="flex flex-col items-center p-3 bg-white rounded-2xl border border-gray-100 shadow-sm text-center">
-              <Settings2 className="size-5 text-primary mb-1" />
-              <span className="text-[10px] uppercase text-muted-foreground font-semibold">
-                Transmission
-              </span>
-              <span className="text-xs font-bold">{vehicle.transmission}</span>
-            </div>
+            {vehicle.seats && (
+              <div className="flex flex-col items-center p-3 bg-white rounded-2xl border border-gray-100 shadow-sm text-center">
+                <Users className="size-5 text-primary mb-1" />
+                <span className="text-[10px] uppercase text-muted-foreground font-semibold">
+                  Seats
+                </span>
+                <span className="text-xs font-bold">{vehicle.seats}</span>
+              </div>
+            )}
+            {vehicle.transmission && (
+              <div className="flex flex-col items-center p-3 bg-white rounded-2xl border border-gray-100 shadow-sm text-center">
+                <Settings2 className="size-5 text-primary mb-1" />
+                <span className="text-[10px] uppercase text-muted-foreground font-semibold">
+                  Transmission
+                </span>
+                <span className="text-xs font-bold">{vehicle.transmission}</span>
+              </div>
+            )}
             <div className="flex flex-col items-center p-3 bg-white rounded-2xl border border-gray-100 shadow-sm text-center">
               <Fuel className="size-5 text-primary mb-1" />
               <span className="text-[10px] uppercase text-muted-foreground font-semibold">
@@ -116,40 +124,46 @@ export function CarDetails({ vehicle, onClose, onBookNow }: CarDetailsProps) {
             Rental Options
           </h3>
 
-          <div className="space-y-4 mb-8">
-            <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-primary bg-primary/5 cursor-pointer transition-colors">
-              <div className="flex flex-col">
-                <span className="font-bold text-ink">12 Hours Plan</span>
-                <span className="text-sm text-muted-foreground">Up to 150 KM</span>
+          {vehicle.price12h150km ? (
+            <>
+              {" "}
+              <div className="space-y-4 mb-8">
+                <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-primary bg-primary/5 cursor-pointer transition-colors">
+                  <div className="flex flex-col">
+                    <span className="font-bold text-ink">12 Hours Plan</span>
+                    <span className="text-sm text-muted-foreground">Up to 150 KM</span>
+                  </div>
+                  <div className="text-right flex flex-col">
+                    <span className="font-bold text-primary text-xl">{vehicle.price12h150km}</span>
+                  </div>
+                </label>
+                <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-100 cursor-pointer transition-colors">
+                  <div className="flex flex-col">
+                    <span className="font-bold text-ink">12 Hours Plan</span>
+                    <span className="text-sm text-muted-foreground">Up to 300 KM</span>
+                  </div>
+                  <div className="text-right flex flex-col">
+                    <span className="font-bold text-ink text-xl">{vehicle.price12h300km}</span>
+                  </div>
+                </label>
+                <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-100 cursor-pointer transition-colors">
+                  <div className="flex flex-col">
+                    <span className="font-bold text-ink">24 Hours Plan</span>
+                    <span className="text-sm text-muted-foreground">Up to 300 KM</span>
+                  </div>
+                  <div className="text-right flex flex-col">
+                    <span className="font-bold text-ink text-xl">{vehicle.price24h300km}</span>
+                  </div>
+                </label>
               </div>
-              <div className="text-right flex flex-col">
-                <span className="font-bold text-primary text-xl">{vehicle.price12h150km}</span>
+              <div className="text-sm text-muted-foreground bg-gray-50 p-4 rounded-xl mb-8 space-y-2">
+                <p>• Prices and availability are subject to confirmation.</p>
+                <p>• Extra kilometre charges apply beyond the package limit.</p>
               </div>
-            </label>
-            <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-100 cursor-pointer transition-colors">
-              <div className="flex flex-col">
-                <span className="font-bold text-ink">12 Hours Plan</span>
-                <span className="text-sm text-muted-foreground">Up to 300 KM</span>
-              </div>
-              <div className="text-right flex flex-col">
-                <span className="font-bold text-ink text-xl">{vehicle.price12h300km}</span>
-              </div>
-            </label>
-            <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-100 cursor-pointer transition-colors">
-              <div className="flex flex-col">
-                <span className="font-bold text-ink">24 Hours Plan</span>
-                <span className="text-sm text-muted-foreground">Up to 300 KM</span>
-              </div>
-              <div className="text-right flex flex-col">
-                <span className="font-bold text-ink text-xl">{vehicle.price24h300km}</span>
-              </div>
-            </label>
-          </div>
-
-          <div className="text-sm text-muted-foreground bg-gray-50 p-4 rounded-xl mb-8 space-y-2">
-            <p>• Prices and availability are subject to confirmation.</p>
-            <p>• Extra kilometre charges apply beyond the package limit.</p>
-          </div>
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">Enquire for rates and availability</p>
+          )}
 
           <div className="mt-auto flex flex-col sm:flex-row gap-3">
             <button

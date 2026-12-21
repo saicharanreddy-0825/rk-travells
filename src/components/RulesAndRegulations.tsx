@@ -42,6 +42,7 @@ export function RulesAndRegulations() {
         <div className="flex justify-center mb-8">
           <div className="inline-flex bg-gray-100 p-1 rounded-full">
             <button
+              aria-pressed={language === "en"}
               onClick={() => setLanguage("en")}
               className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all ${
                 language === "en"
@@ -52,6 +53,7 @@ export function RulesAndRegulations() {
               English
             </button>
             <button
+              aria-pressed={language === "te"}
               onClick={() => setLanguage("te")}
               className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all ${
                 language === "te"
@@ -65,7 +67,7 @@ export function RulesAndRegulations() {
         </div>
 
         <div className="bg-gray-50/80 border border-gray-100 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 shadow-sm">
-          <ul className="space-y-6">
+          <ul lang={language} className="space-y-6">
             {(language === "en" ? englishRules : teluguRules).map((rule, index) => (
               <li key={index} className="flex gap-4">
                 <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">

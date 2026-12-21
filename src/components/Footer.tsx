@@ -1,6 +1,6 @@
+import { services, servicePath } from "@/lib/rentals";
 import { business } from "@/lib/site-data";
 import { MessageCircle, Phone, MapPin, Car } from "lucide-react";
-import logoImg from "@/assets/logo.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,9 +11,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-16">
           {/* Brand Col */}
           <div className="lg:col-span-1">
-            <a href="#top" className="flex items-center gap-2 font-semibold mb-6">
+            <a href="/#top" className="flex items-center gap-2 font-semibold mb-6">
               <img
-                src={logoImg}
+                src="/rk-travels.jpeg"
                 alt="RK Travels Logo"
                 loading="lazy"
                 className="h-20 w-auto max-w-[220px] object-contain"
@@ -40,37 +40,42 @@ export function Footer() {
             <h3 className="text-lg font-bold font-display mb-6">Quick Links</h3>
             <ul className="space-y-4 text-sm text-white">
               <li>
-                <a href="#top" className="hover:text-primary transition-colors">
+                <a href="/#top" className="hover:text-primary transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#cars" className="hover:text-primary transition-colors">
+                <a href="/#cars" className="hover:text-primary transition-colors">
                   Cars
                 </a>
               </li>
               <li>
-                <a href="#why-us" className="hover:text-primary transition-colors">
+                <a href="/#about" className="hover:text-primary transition-colors">
                   About
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-primary transition-colors">
+                <a href="/#services" className="hover:text-primary transition-colors">
                   Services
                 </a>
               </li>
               <li>
-                <a href="#why-us" className="hover:text-primary transition-colors">
+                <a href="/#why-us" className="hover:text-primary transition-colors">
                   Why Choose Us
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-primary transition-colors">
+                <a href="/#contact" className="hover:text-primary transition-colors">
                   Contact
                 </a>
               </li>
               <li>
-                <a href="#rules-regulations" className="hover:text-primary transition-colors">
+                <a href="/#faq" className="hover:text-primary transition-colors">
+                  Rental FAQs
+                </a>
+              </li>
+              <li>
+                <a href="/#rules-regulations" className="hover:text-primary transition-colors">
                   Policies
                 </a>
               </li>
@@ -81,36 +86,13 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-bold font-display mb-6">Services</h3>
             <ul className="space-y-4 text-sm text-white">
-              <li>
-                <a href="#services" className="hover:text-primary transition-colors">
-                  Self-Drive Cars
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-primary transition-colors">
-                  Car Rentals
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-primary transition-colors">
-                  SUV Rentals
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-primary transition-colors">
-                  Sedan Rentals
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-primary transition-colors">
-                  Hatchback Rentals
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-primary transition-colors">
-                  Outstation Travel
-                </a>
-              </li>
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <a href={servicePath(s)} className="hover:text-primary transition-colors">
+                    {s.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

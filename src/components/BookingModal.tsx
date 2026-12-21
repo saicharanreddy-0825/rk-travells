@@ -1,3 +1,4 @@
+import { carLabel } from "@/lib/rentals";
 import { useState, useEffect } from "react";
 import { X, Calendar, Clock, MapPin, Users, Fuel } from "lucide-react";
 import { Vehicle, business } from "@/lib/site-data";
@@ -29,7 +30,7 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
     returnDate: "",
     pickupTime: "",
     returnTime: "",
-    duration: "12 Hours / 150 KM",
+    duration: vehicle.price12h150km ? "12 Hours / 150 KM" : "",
     pickupLocation: "",
     message: "",
   });
@@ -42,6 +43,7 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
     if (!dateStr || !timeStr) return null;
     const [year, month, day] = dateStr.split("-").map(Number);
     const [hour, minute] = timeStr.split(":").map(Number);
+    if (year == null || month == null || day == null || hour == null || minute == null) return null;
     const dt = new Date(year, month - 1, day, hour, minute);
     dt.setHours(dt.getHours() + hours);
     const pad = (n: number) => n.toString().padStart(2, "0");
@@ -63,7 +65,7 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
     const { name, value } = e.target;
     setFormData((prev) => {
       const next = { ...prev, [name]: value };
-      if (name === "pickupDate" || name === "pickupTime") {
+      if (vehicle.price12h150km && (name === "pickupDate" || name === "pickupTime")) {
         Object.assign(
           next,
           applyReturnFromPickup(
@@ -97,7 +99,8 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
     if (!formData.returnDate) return setError("Please select a return date.");
     if (!formData.pickupTime) return setError("Please select a pickup time.");
     if (!formData.returnTime) return setError("Please select a return time.");
-    if (!formData.duration) return setError("Please select a rental package.");
+    if (vehicle.price12h150km && !formData.duration)
+      return setError("Please select a rental package.");
 
     // Determine selected price
     const price =
@@ -132,12 +135,14 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
     const formattedPrice = price?.replace("₹", "Rs. ") || "";
 
     // Generate WhatsApp Message
-    let text = `Hello RK Travels,\n\nI would like to enquire about ${vehicle.name}.\n\n`;
+    let text = `Hello RK Travels,\n\nI would like to enquire about ${carLabel(vehicle)}.\n\n`;
     text += `Name: ${formData.name}\n`;
     text += `Phone: ${formData.phone}\n`;
     text += `Pickup: ${formatDate(formData.pickupDate)} ${formatTime(formData.pickupTime)}\n`;
     text += `Return: ${formatDate(formData.returnDate)} ${formatTime(formData.returnTime)}\n`;
-    text += `Package: ${formData.duration} (${formattedPrice})\n`;
+    text += `Fuel: ${vehicle.fuel}\n`;
+    if (!formattedPrice) text += "Please share rental rates.\n";
+    else text += `Package: ${formData.duration} (${formattedPrice})\n`;
     if (formData.pickupLocation) {
       text += `Pickup Location: ${formData.pickupLocation}\n`;
     }
@@ -156,6 +161,7 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
 
       <div className="relative w-full max-w-4xl bg-white rounded-t-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[95vh] sm:max-h-[90vh] animate-in zoom-in-95 duration-300">
         <button
+          aria-label="Close booking"
           onClick={onClose}
           className="absolute top-4 right-4 z-20 p-2 bg-gray-100/80 hover:bg-gray-200 rounded-full shadow-sm transition-colors text-ink"
         >
@@ -214,15 +220,17 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
             )}
 
             <div className="space-y-4">
-              <div className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                <Users className="size-5 text-primary shrink-0" />
-                <div className="flex flex-col">
-                  <span className="text-[10px] uppercase text-muted-foreground font-semibold">
-                    Seats
-                  </span>
-                  <span className="text-sm font-bold">{vehicle.seats}</span>
+              {vehicle.seats && (
+                <div className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                  <Users className="size-5 text-primary shrink-0" />
+                  <div className="flex flex-col">
+                    <span className="text-[10px] uppercase text-muted-foreground font-semibold">
+                      Seats
+                    </span>
+                    <span className="text-sm font-bold">{vehicle.seats}</span>
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-gray-100 shadow-sm">
                 <Fuel className="size-5 text-primary shrink-0" />
                 <div className="flex flex-col">
@@ -238,7 +246,9 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
 
         {/* Right: Booking Form */}
         <div className="w-full md:w-3/5 p-4 sm:p-6 md:p-8 flex flex-col overflow-y-auto">
-          <h3 className="text-2xl font-bold font-display mb-2 text-ink">Book {vehicle.name}</h3>
+          <h3 className="text-2xl font-bold font-display mb-2 text-ink">
+            Book {carLabel(vehicle)}
+          </h3>
           <p className="text-sm text-muted-foreground mb-6">
             Fill in your trip details to confirm availability via WhatsApp.
           </p>
@@ -247,9 +257,12 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
             {/* Contact Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-sm font-bold text-ink ml-1">Customer Name *</label>
+                <label htmlFor="booking-name" className="text-sm font-bold text-ink ml-1">
+                  Customer Name *
+                </label>
                 <input
                   type="text"
+                  id="booking-name"
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
@@ -258,9 +271,12 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-bold text-ink ml-1">Phone Number *</label>
+                <label htmlFor="booking-phone" className="text-sm font-bold text-ink ml-1">
+                  Phone Number *
+                </label>
                 <input
                   type="tel"
+                  id="booking-phone"
                   name="phone"
                   value={formData.phone}
                   onChange={handleInputChange}
@@ -273,10 +289,13 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
             {/* Date & Time */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-sm font-bold text-ink ml-1">Pickup Date *</label>
+                <label htmlFor="booking-pickupDate" className="text-sm font-bold text-ink ml-1">
+                  Pickup Date *
+                </label>
                 <div className="relative">
                   <input
                     type="date"
+                    id="booking-pickupDate"
                     name="pickupDate"
                     value={formData.pickupDate}
                     onChange={handleInputChange}
@@ -286,10 +305,13 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
                 </div>
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-bold text-ink ml-1">Pickup Time *</label>
+                <label htmlFor="booking-pickupTime" className="text-sm font-bold text-ink ml-1">
+                  Pickup Time *
+                </label>
                 <div className="relative">
                   <input
                     type="time"
+                    id="booking-pickupTime"
                     name="pickupTime"
                     value={formData.pickupTime}
                     onChange={handleInputChange}
@@ -302,10 +324,13 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-sm font-bold text-ink ml-1">Return Date *</label>
+                <label htmlFor="booking-returnDate" className="text-sm font-bold text-ink ml-1">
+                  Return Date *
+                </label>
                 <div className="relative">
                   <input
                     type="date"
+                    id="booking-returnDate"
                     name="returnDate"
                     value={formData.returnDate}
                     onChange={handleInputChange}
@@ -315,10 +340,13 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
                 </div>
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-bold text-ink ml-1">Return Time *</label>
+                <label htmlFor="booking-returnTime" className="text-sm font-bold text-ink ml-1">
+                  Return Time *
+                </label>
                 <div className="relative">
                   <input
                     type="time"
+                    id="booking-returnTime"
                     name="returnTime"
                     value={formData.returnTime}
                     onChange={handleInputChange}
@@ -330,72 +358,79 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
             </div>
 
             {/* Duration / Pricing */}
-            <div className="space-y-1.5">
-              <label className="text-sm font-bold text-ink ml-1">Rental Package *</label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleDurationChange("12 Hours / 150 KM")}
-                  className={`relative p-3 rounded-xl border-2 text-center transition-all flex flex-col items-center justify-center ${
-                    formData.duration === "12 Hours / 150 KM"
-                      ? "border-primary bg-primary/5 shadow-[0_0_0_1px_rgba(var(--primary),0.1)]"
-                      : "border-gray-100 bg-gray-50 hover:bg-gray-100"
-                  }`}
-                >
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
-                    12 Hrs / 150 KM
-                  </span>
-                  <span
-                    className={`text-lg font-bold font-display ${formData.duration === "12 Hours / 150 KM" ? "text-primary" : "text-ink"}`}
+            {vehicle.price12h150km ? (
+              <div className="space-y-1.5">
+                <label className="text-sm font-bold text-ink ml-1">Rental Package *</label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleDurationChange("12 Hours / 150 KM")}
+                    className={`relative p-3 rounded-xl border-2 text-center transition-all flex flex-col items-center justify-center ${
+                      formData.duration === "12 Hours / 150 KM"
+                        ? "border-primary bg-primary/5 shadow-[0_0_0_1px_rgba(var(--primary),0.1)]"
+                        : "border-gray-100 bg-gray-50 hover:bg-gray-100"
+                    }`}
                   >
-                    {vehicle.price12h150km}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDurationChange("12 Hours / 300 KM")}
-                  className={`relative p-3 rounded-xl border-2 text-center transition-all flex flex-col items-center justify-center ${
-                    formData.duration === "12 Hours / 300 KM"
-                      ? "border-primary bg-primary/5 shadow-[0_0_0_1px_rgba(var(--primary),0.1)]"
-                      : "border-gray-100 bg-gray-50 hover:bg-gray-100"
-                  }`}
-                >
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
-                    12 Hrs / 300 KM
-                  </span>
-                  <span
-                    className={`text-lg font-bold font-display ${formData.duration === "12 Hours / 300 KM" ? "text-primary" : "text-ink"}`}
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
+                      12 Hrs / 150 KM
+                    </span>
+                    <span
+                      className={`text-lg font-bold font-display ${formData.duration === "12 Hours / 150 KM" ? "text-primary" : "text-ink"}`}
+                    >
+                      {vehicle.price12h150km}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDurationChange("12 Hours / 300 KM")}
+                    className={`relative p-3 rounded-xl border-2 text-center transition-all flex flex-col items-center justify-center ${
+                      formData.duration === "12 Hours / 300 KM"
+                        ? "border-primary bg-primary/5 shadow-[0_0_0_1px_rgba(var(--primary),0.1)]"
+                        : "border-gray-100 bg-gray-50 hover:bg-gray-100"
+                    }`}
                   >
-                    {vehicle.price12h300km}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDurationChange("24 Hours / 300 KM")}
-                  className={`relative p-3 rounded-xl border-2 text-center transition-all flex flex-col items-center justify-center ${
-                    formData.duration === "24 Hours / 300 KM"
-                      ? "border-primary bg-primary/5 shadow-[0_0_0_1px_rgba(var(--primary),0.1)]"
-                      : "border-gray-100 bg-gray-50 hover:bg-gray-100"
-                  }`}
-                >
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
-                    24 Hrs / 300 KM
-                  </span>
-                  <span
-                    className={`text-lg font-bold font-display ${formData.duration === "24 Hours / 300 KM" ? "text-primary" : "text-ink"}`}
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
+                      12 Hrs / 300 KM
+                    </span>
+                    <span
+                      className={`text-lg font-bold font-display ${formData.duration === "12 Hours / 300 KM" ? "text-primary" : "text-ink"}`}
+                    >
+                      {vehicle.price12h300km}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDurationChange("24 Hours / 300 KM")}
+                    className={`relative p-3 rounded-xl border-2 text-center transition-all flex flex-col items-center justify-center ${
+                      formData.duration === "24 Hours / 300 KM"
+                        ? "border-primary bg-primary/5 shadow-[0_0_0_1px_rgba(var(--primary),0.1)]"
+                        : "border-gray-100 bg-gray-50 hover:bg-gray-100"
+                    }`}
                   >
-                    {vehicle.price24h300km}
-                  </span>
-                </button>
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
+                      24 Hrs / 300 KM
+                    </span>
+                    <span
+                      className={`text-lg font-bold font-display ${formData.duration === "24 Hours / 300 KM" ? "text-primary" : "text-ink"}`}
+                    >
+                      {vehicle.price24h300km}
+                    </span>
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">Enquire for rates and availability</p>
+            )}
 
             {/* Location & Message */}
             <div className="space-y-1.5">
-              <label className="text-sm font-bold text-ink ml-1">Pickup Location (Optional)</label>
+              <label htmlFor="booking-pickupLocation" className="text-sm font-bold text-ink ml-1">
+                Pickup Location (Optional)
+              </label>
               <div className="relative">
                 <input
                   type="text"
+                  id="booking-pickupLocation"
                   name="pickupLocation"
                   value={formData.pickupLocation}
                   onChange={handleInputChange}

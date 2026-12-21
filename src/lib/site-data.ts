@@ -1,3 +1,5 @@
+import tharImg from "@/assets/cars/thar-2x4.webp";
+import innovaImg from "@/assets/cars/innova-crysta.webp";
 import balenoCngImg from "@/assets/cars/maruti_suzuki_baleno_cng_petrol.jpeg";
 import balenoImg from "@/assets/cars/maruti_suzuki_baleno.jpeg";
 import ertigaZdiImg from "@/assets/cars/maruti_suzuki_ertiga_dci.jpeg";
@@ -39,12 +41,12 @@ export type Vehicle = {
   category: string;
   image: string;
   badge: string;
-  seats: string;
-  transmission: string;
+  seats?: string;
+  transmission?: string;
   fuel: string;
-  price12h150km: string;
-  price12h300km: string;
-  price24h300km: string;
+  price12h150km?: string;
+  price12h300km?: string;
+  price24h300km?: string;
   gallery?: string[];
 };
 
@@ -172,5 +174,31 @@ export const vehicles: Vehicle[] = [
     price12h150km: "₹1,800",
     price12h300km: "₹2,500",
     price24h300km: "₹3,000",
+  },
+  {
+    id: "innova",
+    name: "Toyota Innova Crysta 2.4 G 7",
+    seats: "7 Seats",
+    transmission: "To Be Confirmed",
+    category: "MUV",
+    badge: "MUV",
+    image: innovaImg,
+    fuel: "Diesel",
+    price12h150km: "₹1,500",
+    price12h300km: "₹2,100",
+    price24h300km: "₹2,500",
+  },
+  {
+    id: "thar",
+    name: "Mahindra Thar 2X4",
+    seats: "4 Seats",
+    transmission: "To Be Confirmed",
+    category: "SUV",
+    badge: "SUV",
+    image: tharImg,
+    fuel: "Diesel",
+    price12h150km: "₹1,500",
+    price12h300km: "₹2,100",
+    price24h300km: "₹2,500",
   },
 ];

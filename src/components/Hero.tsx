@@ -1,6 +1,5 @@
 import { useState } from "react";
-import rkBannerImg from "@/assets/home_page_bg_photo.png";
-import logoImg from "@/assets/logo.png";
+import rkBannerImg from "@/assets/jadcherla-car-rentals.webp";
 import { business } from "@/lib/site-data";
 import { AttachCarModal } from "@/components/AttachCarModal";
 import { Clock, ShieldCheck, Award, User, Phone, Car, ArrowRight } from "lucide-react";
@@ -18,6 +17,9 @@ export function Hero() {
         <div className="absolute inset-0 z-0">
           <img
             src={rkBannerImg}
+            width={1652}
+            height={952}
+            fetchPriority="high"
             alt="Fleet of self-drive cars available at RK Travels in Jadcherla, Telangana"
             className="w-full h-full object-cover object-[75%_center] md:object-[38%_center]"
           />
@@ -34,7 +36,11 @@ export function Hero() {
           className="absolute z-0 pointer-events-none select-none opacity-[0.35] sm:opacity-[0.45] md:opacity-[0.50] lg:opacity-[0.55] right-[16%] sm:right-[17%] md:right-[15%] lg:right-[14%] top-[3%] sm:top-[5%] md:top-[7%] lg:top-[7%] w-[120px] sm:w-[200px] md:w-[260px] lg:w-[320px] max-w-[40vw] sm:max-w-[30vw]"
           aria-hidden="true"
         >
-          <img src={logoImg} alt="" className="w-full h-auto object-contain" />
+          <img
+            src="/rk-travels.jpeg"
+            alt=""
+            className="w-full h-auto rounded-full object-contain"
+          />
         </div>
 
         {/* Main Content (Source of Truth 2) */}
@@ -76,8 +82,8 @@ export function Hero() {
 
             {/* Description */}
             <p className="text-sm min-[360px]:text-base sm:text-lg md:text-xl font-normal text-[#4B5563] mt-2 mb-8 sm:mb-10 max-w-[95%] sm:max-w-[85%] lg:max-w-[65%] leading-relaxed">
-              Reliable and affordable self-drive car rentals in Jadcherla with easy booking and
-              multiple vehicle options.
+              Rent a car in Jadcherla, Telangana for local trips or outstation travel. Choose a
+              self-drive car or ask for a driver.
             </p>
 
             {/* Buttons */}

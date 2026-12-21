@@ -46,7 +46,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
@@ -86,35 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RK Travels & Self-Drive Cars | Car Rentals in Jadcherla, Telangana" },
-      {
-        name: "description",
-        content:
-          "Book self-drive cars and reliable car rental services in Jadcherla, Telangana with RK Travels. Explore cars, flexible rental options and outstation travel services.",
-      },
       { name: "author", content: "RK Travels & Self-Drive Cars" },
-      { property: "og:site_name", content: "RK Travels & Self-Drive Cars" },
-      {
-        property: "og:title",
-        content: "RK Travels & Self-Drive Cars | Car Rentals in Jadcherla, Telangana",
-      },
-      {
-        property: "og:description",
-        content:
-          "Book self-drive cars and reliable car rental services in Jadcherla, Telangana with RK Travels. Explore cars, flexible rental options and outstation travel services.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.rktravels.in/" },
-      { property: "og:image", content: "https://www.rktravels.in/logo.png" },
-      { property: "og:locale", content: "en_IN" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "RK Travels & Self-Drive Cars | Car Rentals in Jadcherla" },
-      {
-        name: "twitter:description",
-        content:
-          "Book self-drive cars and reliable car rental services in Jadcherla, Telangana with RK Travels.",
-      },
-      { name: "twitter:image", content: "https://www.rktravels.in/logo.png" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -127,74 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/logo.png", type: "image/png" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "AutoRental",
-              "@id": "https://www.rktravels.in/#organization",
-              "name": "RK Travels & Self-Drive Cars",
-              "url": "https://www.rktravels.in/",
-              "logo": "https://www.rktravels.in/logo.png",
-              "image": "https://www.rktravels.in/logo.png",
-              "telephone": "+919177340016",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Road No. 03, Vijay Nagar Colony",
-                "addressLocality": "Jadcherla",
-                "addressRegion": "Telangana",
-                "addressCountry": "IN"
-              },
-              "openingHoursSpecification": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                  "Sunday"
-                ],
-                "opens": "00:00",
-                "closes": "23:59"
-              },
-              "makesOffer": [
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Self-Drive Cars"
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Outstation Travel"
-                  }
-                }
-              ]
-            },
-            {
-              "@type": "WebSite",
-              "@id": "https://www.rktravels.in/#website",
-              "url": "https://www.rktravels.in/",
-              "name": "RK Travels & Self-Drive Cars",
-              "description": "Book self-drive cars and reliable car rental services in Jadcherla, Telangana with RK Travels.",
-              "publisher": {
-                "@id": "https://www.rktravels.in/#organization"
-              },
-              "inLanguage": "en-IN"
-            }
-          ]
-        }),
-      },
+      { rel: "icon", href: "/rk-travels.jpeg", type: "image/jpeg" },
     ],
   }),
   shellComponent: RootShell,
@@ -205,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <HeadContent />
       </head>

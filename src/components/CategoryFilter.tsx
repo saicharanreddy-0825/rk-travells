@@ -1,4 +1,4 @@
-export const categories = ["All", "Hatchback", "Sedan", "Compact SUV", "MUV"];
+export const categories = ["All", "Hatchback", "Sedan", "Compact SUV", "MUV", "SUV"];
 
 interface CategoryFilterProps {
   selectedCategory: string;
@@ -10,9 +10,11 @@ export function CategoryFilter({ selectedCategory, onSelectCategory }: CategoryF
     <div className="flex flex-col items-center">
       <div className="text-center mb-8">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-display text-ink mb-3">
-          Choose Your Ride
+          Self-drive cars in Jadcherla
         </h2>
-        <p className="text-muted-foreground text-lg">Find the perfect vehicle for your journey.</p>
+        <p className="text-muted-foreground text-lg">
+          Compare seats, fuel types and rental rates. Select a car to enquire on WhatsApp.
+        </p>
       </div>
 
       <div className="w-full overflow-x-auto hide-scrollbar py-2">
@@ -20,6 +22,7 @@ export function CategoryFilter({ selectedCategory, onSelectCategory }: CategoryF
           {categories.map((category) => (
             <button
               key={category}
+              aria-pressed={selectedCategory === category}
               onClick={() => onSelectCategory(category)}
               className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                 selectedCategory === category

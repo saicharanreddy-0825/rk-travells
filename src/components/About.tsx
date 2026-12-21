@@ -2,7 +2,7 @@ import { business } from "@/lib/site-data";
 
 export function About() {
   return (
-    <section className="py-16 sm:py-24 bg-white relative overflow-hidden">
+    <section id="about" className="py-16 sm:py-24 bg-white relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 flex flex-col lg:flex-row gap-12 items-center">
         <div className="w-full lg:w-1/2 relative">
           <div className="absolute inset-0 bg-primary/10 rounded-[2rem] sm:rounded-[3rem] transform translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4"></div>

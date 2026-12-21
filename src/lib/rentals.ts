@@ -1,6 +1,6 @@
 import { business, vehicles, type Vehicle } from "./site-data";
 
-export const siteUrl = "https://www.rktravels.in/";
+export const siteUrl = "https://www.rktravelsonline.in/";
 export const services = [
   {
     slug: "self-drive-car-rentals",

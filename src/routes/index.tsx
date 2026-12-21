@@ -66,7 +66,7 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "AutoRental",
-              "@id": "https://www.rktravels.in/#organization",
+              "@id": siteUrl + "#organization",
               name: "RK Travels & Self-Drive Cars",
               url: siteUrl,
               logo: logo,
@@ -116,12 +116,12 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "WebSite",
-              "@id": "https://www.rktravels.in/#website",
+              "@id": siteUrl + "#website",
               url: siteUrl,
               name: "RK Travels & Self-Drive Cars",
               description,
               publisher: {
-                "@id": "https://www.rktravels.in/#organization",
+                "@id": siteUrl + "#organization",
               },
               inLanguage: "en-IN",
             },

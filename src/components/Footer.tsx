@@ -70,6 +70,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/#reviews" className="hover:text-primary transition-colors">
+                  Google Reviews
+                </a>
+              </li>
+              <li>
                 <a href="/#faq" className="hover:text-primary transition-colors">
                   Rental FAQs
                 </a>

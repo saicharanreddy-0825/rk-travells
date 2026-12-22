@@ -1,3 +1,4 @@
+import { KilometreRates } from "@/components/KilometreRates";
 import { carLabel, carPath } from "@/lib/rentals";
 import { X, Users, Settings2, Fuel } from "lucide-react";
 import { Vehicle, business } from "@/lib/site-data";
@@ -137,15 +138,17 @@ export function CarDetails({ vehicle, onClose, onBookNow }: CarDetailsProps) {
                     <span className="font-bold text-primary text-xl">{vehicle.price12h150km}</span>
                   </div>
                 </label>
-                <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-100 cursor-pointer transition-colors">
-                  <div className="flex flex-col">
-                    <span className="font-bold text-ink">12 Hours Plan</span>
-                    <span className="text-sm text-muted-foreground">Up to 300 KM</span>
-                  </div>
-                  <div className="text-right flex flex-col">
-                    <span className="font-bold text-ink text-xl">{vehicle.price12h300km}</span>
-                  </div>
-                </label>
+                {vehicle.price12h300km && (
+                  <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-100 cursor-pointer transition-colors">
+                    <div className="flex flex-col">
+                      <span className="font-bold text-ink">12 Hours Plan</span>
+                      <span className="text-sm text-muted-foreground">Up to 300 KM</span>
+                    </div>
+                    <div className="text-right flex flex-col">
+                      <span className="font-bold text-ink text-xl">{vehicle.price12h300km}</span>
+                    </div>
+                  </label>
+                )}
                 <label className="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-100 cursor-pointer transition-colors">
                   <div className="flex flex-col">
                     <span className="font-bold text-ink">24 Hours Plan</span>
@@ -156,6 +159,7 @@ export function CarDetails({ vehicle, onClose, onBookNow }: CarDetailsProps) {
                   </div>
                 </label>
               </div>
+              <KilometreRates rates={vehicle.perKm} />
               <div className="text-sm text-muted-foreground bg-gray-50 p-4 rounded-xl mb-8 space-y-2">
                 <p>• Prices and availability are subject to confirmation.</p>
                 <p>• Extra kilometre charges apply beyond the package limit.</p>

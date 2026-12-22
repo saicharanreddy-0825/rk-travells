@@ -47,6 +47,7 @@ export type Vehicle = {
   price12h150km?: string;
   price12h300km?: string;
   price24h300km?: string;
+  perKm?: { selfDrive: number; withDriver: number };
   gallery?: string[];
 };
 
@@ -184,9 +185,9 @@ export const vehicles: Vehicle[] = [
     badge: "MUV",
     image: innovaImg,
     fuel: "Diesel",
-    price12h150km: "₹1,500",
-    price12h300km: "₹2,100",
-    price24h300km: "₹2,500",
+    price12h150km: "₹3,000",
+    perKm: { selfDrive: 12, withDriver: 20 },
+    price24h300km: "₹5,000",
   },
   {
     id: "thar",
@@ -197,8 +198,7 @@ export const vehicles: Vehicle[] = [
     badge: "SUV",
     image: tharImg,
     fuel: "Diesel",
-    price12h150km: "₹1,500",
-    price12h300km: "₹2,100",
-    price24h300km: "₹2,500",
+    price12h150km: "₹2,500",
+    price24h300km: "₹5,000",
   },
 ];

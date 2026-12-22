@@ -1,3 +1,4 @@
+import { KilometreRates } from "@/components/KilometreRates";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { BookingModal } from "@/components/BookingModal";
@@ -33,7 +34,7 @@ function CarPage() {
     ["12 hours · 150 km", v.price12h150km],
     ["12 hours · 300 km", v.price12h300km],
     ["24 hours · 300 km", v.price24h300km],
-  ];
+  ].filter(([, price]) => price);
   return (
     <RentalPage car>
       <article className="grid md:grid-cols-2 rounded-3xl bg-white shadow-sm overflow-hidden">
@@ -71,6 +72,7 @@ function CarPage() {
           ) : (
             <p>Share your dates and expected distance for a quote.</p>
           )}
+          <KilometreRates rates={v.perKm} />
           <p className="text-sm text-muted-foreground my-5">
             RK Travels will confirm the rate and availability for your pickup and return times.
           </p>

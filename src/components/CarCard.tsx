@@ -1,3 +1,4 @@
+import { KilometreRates } from "@/components/KilometreRates";
 import { carPath, carLabel } from "@/lib/rentals";
 import { Users, Fuel, Settings2, Sparkles } from "lucide-react";
 import { Vehicle } from "@/lib/site-data";
@@ -63,12 +64,14 @@ export function CarCard({ vehicle, onViewDetails, onBookNow }: CarCardProps) {
                   Limit 150 KM
                 </span>
               </div>
-              <div className="flex flex-col text-center">
-                <span className="text-sm font-bold text-ink">{vehicle.price12h300km}</span>
-                <span className="text-[10px] text-muted-foreground font-medium uppercase">
-                  Limit 300 KM
-                </span>
-              </div>
+              {vehicle.price12h300km && (
+                <div className="flex flex-col text-center">
+                  <span className="text-sm font-bold text-ink">{vehicle.price12h300km}</span>
+                  <span className="text-[10px] text-muted-foreground font-medium uppercase">
+                    Limit 300 KM
+                  </span>
+                </div>
+              )}
               <div className="flex flex-col text-right">
                 <span className="text-sm font-bold text-ink">24h - {vehicle.price24h300km}</span>
                 <span className="text-[10px] text-muted-foreground font-medium uppercase">
@@ -81,6 +84,7 @@ export function CarCard({ vehicle, onViewDetails, onBookNow }: CarCardProps) {
           )}
         </div>
 
+        <KilometreRates rates={vehicle.perKm} />
         {/* Action Buttons */}
         <div className="mt-6 flex gap-3 max-md:mr-7 max-sm:[&>button]:px-2">
           <button

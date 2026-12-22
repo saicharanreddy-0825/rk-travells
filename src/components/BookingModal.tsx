@@ -1,3 +1,4 @@
+import { KilometreRates } from "@/components/KilometreRates";
 import { carLabel } from "@/lib/rentals";
 import { useState, useEffect } from "react";
 import { X, Calendar, Clock, MapPin, Users, Fuel } from "lucide-react";
@@ -143,6 +144,9 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
     text += `Fuel: ${vehicle.fuel}\n`;
     if (!formattedPrice) text += "Please share rental rates.\n";
     else text += `Package: ${formData.duration} (${formattedPrice})\n`;
+    if (vehicle.perKm) {
+      text += `Per km: Self-drive Rs. ${vehicle.perKm.selfDrive}/km, with driver Rs. ${vehicle.perKm.withDriver}/km\n`;
+    }
     if (formData.pickupLocation) {
       text += `Pickup Location: ${formData.pickupLocation}\n`;
     }
@@ -361,7 +365,13 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
             {vehicle.price12h150km ? (
               <div className="space-y-1.5">
                 <label className="text-sm font-bold text-ink ml-1">Rental Package *</label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div
+                  className={
+                    vehicle.price12h300km
+                      ? "grid grid-cols-1 sm:grid-cols-3 gap-3"
+                      : "grid grid-cols-2 gap-3"
+                  }
+                >
                   <button
                     type="button"
                     onClick={() => handleDurationChange("12 Hours / 150 KM")}
@@ -380,24 +390,26 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
                       {vehicle.price12h150km}
                     </span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDurationChange("12 Hours / 300 KM")}
-                    className={`relative p-3 rounded-xl border-2 text-center transition-all flex flex-col items-center justify-center ${
-                      formData.duration === "12 Hours / 300 KM"
-                        ? "border-primary bg-primary/5 shadow-[0_0_0_1px_rgba(var(--primary),0.1)]"
-                        : "border-gray-100 bg-gray-50 hover:bg-gray-100"
-                    }`}
-                  >
-                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
-                      12 Hrs / 300 KM
-                    </span>
-                    <span
-                      className={`text-lg font-bold font-display ${formData.duration === "12 Hours / 300 KM" ? "text-primary" : "text-ink"}`}
+                  {vehicle.price12h300km && (
+                    <button
+                      type="button"
+                      onClick={() => handleDurationChange("12 Hours / 300 KM")}
+                      className={`relative p-3 rounded-xl border-2 text-center transition-all flex flex-col items-center justify-center ${
+                        formData.duration === "12 Hours / 300 KM"
+                          ? "border-primary bg-primary/5 shadow-[0_0_0_1px_rgba(var(--primary),0.1)]"
+                          : "border-gray-100 bg-gray-50 hover:bg-gray-100"
+                      }`}
                     >
-                      {vehicle.price12h300km}
-                    </span>
-                  </button>
+                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
+                        12 Hrs / 300 KM
+                      </span>
+                      <span
+                        className={`text-lg font-bold font-display ${formData.duration === "12 Hours / 300 KM" ? "text-primary" : "text-ink"}`}
+                      >
+                        {vehicle.price12h300km}
+                      </span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleDurationChange("24 Hours / 300 KM")}
@@ -422,6 +434,7 @@ export function BookingModal({ vehicle, onClose }: BookingModalProps) {
               <p className="text-sm text-muted-foreground">Enquire for rates and availability</p>
             )}
 
+            <KilometreRates rates={vehicle.perKm} />
             {/* Location & Message */}
             <div className="space-y-1.5">
               <label htmlFor="booking-pickupLocation" className="text-sm font-bold text-ink ml-1">

@@ -9,6 +9,14 @@ export function RentalFAQs() {
         </h2>
         <div className="divide-y rounded-2xl border bg-white px-5 sm:px-8 [&_summary]:cursor-pointer [&_summary]:py-5 [&_summary]:font-bold [&_p]:pb-5 [&_p]:leading-7 [&_a]:underline">
           <details>
+            <summary>How much does a self-drive car cost in Jadcherla?</summary>
+            <p>
+              Rates depend on the car, rental duration and distance.{" "}
+              <a href="/services/self-drive-car-rentals">Compare 12-hour and 24-hour prices</a> and
+              check the included kilometres before booking.
+            </p>
+          </details>
+          <details>
             <summary>How do I check availability for my dates?</summary>
             <p>
               <a href="#cars">Choose a car</a> and select Book Now. Enter your pickup and return

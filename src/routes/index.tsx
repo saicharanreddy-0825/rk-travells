@@ -17,7 +17,7 @@ import { RentalFAQs } from "@/components/RentalFAQs";
 
 import { siteUrl, carPath } from "@/lib/rentals";
 const logo = siteUrl + "rk-travels.jpeg";
-const title = "RK Travels Jadcherla | Self-Drive Cars & Driver Services";
+const title = "Self-Drive Cars in Jadcherla | RK Travels Car Rentals";
 const description =
   "Compare self-drive cars in Jadcherla, Telangana, from hatchbacks to the Innova Crysta and Thar. Enquire on WhatsApp for local or outstation trips.";
 
@@ -68,6 +68,7 @@ export const Route = createFileRoute("/")({
               "@type": "AutoRental",
               "@id": siteUrl + "#organization",
               name: "RK Travels & Self-Drive Cars",
+              alternateName: "RK SELF DRIVE CARS",
               url: siteUrl,
               logo: logo,
               image: logo,

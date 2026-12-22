@@ -59,7 +59,10 @@ export function About() {
           </p>
           <div className="bg-gray-50 rounded-2xl p-6 mb-8 border border-gray-100">
             <h3 className="font-bold text-ink mb-2">Location</h3>
-            <a className="text-sm text-muted-foreground mb-4 block hover:text-primary transition-colors cursor-pointer">
+            <a
+              href={business.mapsUrl}
+              className="text-sm text-muted-foreground mb-4 block underline underline-offset-4 hover:text-primary transition-colors"
+            >
               {business.address}
             </a>
             <h3 className="font-bold text-ink mb-2">Phone</h3>
